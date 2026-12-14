@@ -1,0 +1,315 @@
+#parent-view, #pin-dialog {
+  --pc-ice: #edf8ff;
+  --pc-ink: #123456;
+  --pc-muted: #506b82;
+  --pc-line: #daebf4;
+  --pc-teal: #00796f;
+  --pc-mint: #dbf7f1;
+  --pc-red: #b33742;
+  color: var(--pc-ink);
+  font-size: 16px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: contain;
+}
+
+#parent-view {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--pc-ice);
+  scroll-padding-block: 80px;
+}
+
+#parent-view .pc-wrap {
+  max-width: 540px;
+  margin: auto;
+  padding: 0 16px calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+#parent-view h1, #parent-view h2, #pin-dialog h2 {
+  margin: 0;
+  font: 600 21px/1.2 'Fredoka', sans-serif;
+}
+
+#parent-view h1, #pin-dialog h2 { font-size: 27px; }
+#parent-view h2, #parent-view .pc-row, #parent-view .pc-reset-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#parent-view svg, #pin-dialog svg { flex: none; }
+#parent-view h2 svg, #parent-view .pc-reset-time svg { color: var(--pc-teal); }
+#parent-view p, #pin-dialog p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+
+#parent-view button, #pin-dialog button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--pc-mint);
+  color: #00695f;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms, transform 120ms;
+}
+
+#parent-view button:active, #pin-dialog button:active {
+  transform: scale(.97);
+  filter: brightness(.94);
+}
+
+#parent-view button:focus-visible, #pin-dialog button:focus-visible {
+  outline: 3px solid #188bc1;
+  outline-offset: 2px;
+}
+
+#parent-view header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 0 12px;
+  background: var(--pc-ice);
+}
+
+#back-to-child-btn, #pin-dialog #close-pin-btn {
+  width: 48px;
+  flex: none;
+  border-radius: 50%;
+}
+
+#parent-view #back-to-child-btn {
+  background: white;
+  box-shadow: 0 3px 10px #1145740b;
+  color: var(--pc-ink);
+}
+
+#parent-view .pc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 20px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 4px 16px #1954810a, 0 1px 2px #1954810a;
+}
+
+#pc-summary .pc-row { flex-wrap: wrap; }
+#pc-status {
+  margin-left: auto;
+  padding: 5px 11px;
+  border-radius: 20px;
+  color: #00695f;
+  background: var(--pc-mint);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#pc-summary[data-level="locked"] #pc-status { background: #ffe8ea; color: var(--pc-red); }
+#parent-view .pc-amount { align-items: baseline; gap: 7px; }
+#pc-used { font: 600 32px/1.1 'Fredoka', sans-serif; }
+#pc-total { color: var(--pc-muted); font-size: 15px; }
+#pc-percent { margin-left: auto; font-size: 18px; }
+#parent-view .pc-track {
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 12px;
+  background: #e6f2f7;
+  overflow: hidden;
+}
+
+#pc-fill {
+  height: 100%;
+  background: #11b29d;
+  border-radius: inherit;
+  transition: width .28s ease;
+}
+
+#pc-summary[data-level="yellow"] #pc-fill { background: #f4c42a; }
+#pc-summary[data-level="orange"] #pc-fill { background: #ff9039; }
+#pc-summary[data-level="locked"] #pc-fill { background: #e65964; }
+#parent-view .pc-reset-time {
+  padding-top: 13px;
+  border-top: 1px solid var(--pc-line);
+  color: var(--pc-ink);
+}
+
+#parent-view .pc-pair, #pin-dialog .pc-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#pc-settings label { font-size: 14px; font-weight: 600; }
+#pc-settings .pc-input {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  border-radius: 14px;
+  background: #f6fbff;
+  color: var(--pc-muted);
+  position: relative;
+}
+
+#pc-settings input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 42px 8px 14px;
+  color: var(--pc-ink);
+  font-size: 18px;
+  background: transparent;
+  border: 1px solid #c8dfe9;
+  border-radius: inherit;
+  outline: none;
+}
+
+#pc-settings input + span { position: absolute; right: 14px; pointer-events: none; }
+#pc-settings input:focus { border-color: var(--pc-teal); box-shadow: 0 0 0 3px #00796f20; }
+#pc-settings input[aria-invalid] { border-color: var(--pc-red); }
+#pc-settings .pc-warning::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #f4c42a;
+}
+
+#pc-settings .pc-orange::before { background: #ff9039; }
+#pc-error:empty, #parent-feedback:empty { display: none; }
+#parent-view #pc-error, #pin-dialog .pc-invalid, #parent-view #reset-usage-btn { color: var(--pc-red); }
+#parent-view .pc-primary { background: var(--pc-teal); color: white; }
+#pc-bonus, #pc-temp { margin-top: -7px; }
+#parent-view .pc-divider { border-top: 1px solid var(--pc-line); padding-top: 18px; margin-top: 4px; }
+#parent-view #pc-end-unlock { margin-top: -10px; background: transparent; }
+#parent-view .pc-links { padding-block: 4px; gap: 0; }
+#parent-view .pc-links button {
+  background: transparent;
+  color: var(--pc-ink);
+  padding: 16px 0;
+  border-radius: 0;
+  text-align: left;
+}
+
+#parent-view .pc-links button + button { border-top: 1px solid var(--pc-line); }
+#parent-view .pc-links svg:last-child { margin-left: auto; width: 18px; color: var(--pc-muted); }
+#parent-feedback {
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: max-content;
+  max-width: 90%;
+  background: var(--pc-ink);
+  color: white;
+  border-radius: 22px;
+  padding: 12px 20px;
+  font-size: 15px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 4px 20px #12345625;
+}
+
+#pin-dialog {
+  width: calc(100% - 32px);
+  max-width: 352px;
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 30px;
+  background: white;
+  box-shadow: 0 18px 60px #062c5250;
+  text-align: center;
+}
+
+#pin-dialog::backdrop { background: #05264899; backdrop-filter: blur(4px); }
+#pin-dialog #close-pin-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: var(--pc-muted);
+  background: transparent;
+}
+
+#pin-dialog .pc-emblem {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  color: var(--pc-teal);
+  background: var(--pc-mint);
+}
+
+#pin-dialog .pc-emblem svg { width: 30px; height: 30px; }
+#pin-dialog p { margin-top: 6px; }
+#pin-dots { display: flex; gap: 16px; justify-content: center; margin: 22px auto; }
+#pin-dots span { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #90bbc7; }
+#pin-dots .filled { background: var(--pc-teal); border-color: var(--pc-teal); }
+#pin-dialog .pc-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+#pin-dialog .pc-keys button {
+  font: 600 25px/1.2 'Fredoka', sans-serif;
+  min-height: 56px;
+  border-radius: 20px;
+  background: var(--pc-ice);
+  color: var(--pc-ink);
+}
+
+#pin-dialog #pin-clear-btn, #pin-dialog #pin-back-btn {
+  color: var(--pc-teal);
+  font: 600 15px/1.2 sans-serif;
+  background: transparent;
+  padding-inline: 4px;
+}
+
+#pin-dialog .pc-keys button:active { background: var(--pc-mint); }
+#pin-dialog[data-mode="reset"] .pc-emblem { display: none; }
+#pin-dialog[data-mode="reset"] h2 { margin: 12px 16px; }
+#pin-dialog #pc-confirm-reset { margin-top: 20px; }
+#pin-dialog #pc-cancel { background: var(--pc-ice); color: var(--pc-ink); }
+#pin-dialog #pc-reset { background: var(--pc-red); color: white; }
+
+@media (max-width: 360px) {
+  #parent-view .pc-wrap { padding-inline: 10px; }
+  #parent-view .pc-card { padding-inline: 14px; }
+  #parent-view h1, #pin-dialog h2 { font-size: 24px; }
+  #parent-view h2 { font-size: 19px; }
+  #pc-used { font-size: 27px; }
+  #pin-dialog { padding: 18px; }
+}
+
+@media (max-height: 540px) {
+  #pin-dialog { padding-block: 16px; }
+  #pin-dialog .pc-emblem { display: none; }
+  #pin-dots { margin-block: 12px; }
+  #pin-dialog .pc-keys { gap: 6px; }
+  #pin-dialog .pc-keys button { min-height: 48px; }
+  #parent-view header { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pin-dialog button, #parent-view button, #pc-fill { transition: none; }
+}

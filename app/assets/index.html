@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wi-Fi Usage</title>
+  <link rel="stylesheet" href="ocean.css">
+  <link rel="stylesheet" href="parent.css">
+  <script defer src="usage.js"></script>
+  <script defer src="parent.js"></script>
+</head>
+<body>
+  <main id="child-view">
+    <div class="water" aria-hidden="true"></div>
+    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <header class="top">
+      <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20h.01"/></svg>Wi-Fi Usage</h1>
+      <button id="open-pin-btn" aria-label="Open parent controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+      </button>
+    </header>
+    <section class="gauge" aria-label="Daily data usage">
+      <div class="friends" aria-hidden="true">
+        <img id="sponge" alt=""><img id="starfish" alt="">
+      </div>
+      <div class="meter">
+        <div class="caption">
+          <svg id="blocked" viewBox="0 0 24 24" hidden aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span id="label">Used today</span>
+        </div>
+        <div class="number"><span id="percent-display"></span><span class="unit">%</span></div>
+        <div class="track" role="progressbar" aria-label="Daily data used" aria-valuemin="0" aria-valuemax="100"><div id="progress-fill"></div></div>
+      </div>
+      <div class="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="timer"></span></div>
+    </section>
+    <div class="floor" aria-hidden="true"><img src="img/crab.png" alt=""></div>
+  </main>
+  <section id="parent-view" hidden></section>
+  <dialog id="pin-dialog"></dialog>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Android emulator state and generated build output
+/.wifi-test.avd/
+/app/classes/
+/app/out/
+/app/tests/classes/
+
+# Locally signed artifacts and signature sidecars
+/WifiChild.apk
+/WifiChild.apk.idsig
+*.idsig
+*.keystore
+*.jks
+
+# Original design exports and unused prototype assets
+/stitch1/
+/stitch2/
+/app/tailwind.js
+/app/assets/fonts.css
+/app/assets/fonts/*.woff2
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
